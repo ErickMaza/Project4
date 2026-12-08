@@ -3,6 +3,15 @@
   box-sizing: border-box;
 }
 
+/* Include padding and borders in each element's width */
+* { box-sizing: border-box; }
+
+/* Images never grow wider than the box they sit in */
+img { max-width: 100%; height: auto; }
+
+/* The main wrapper shrinks on small screens but stops growing at 960px */
+.container { width: 90%; max-width: 960px; margin: 0 auto; }
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 25px;
