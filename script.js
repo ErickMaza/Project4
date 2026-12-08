@@ -10,6 +10,18 @@ $(function() { // Makes sure that your function is called once all the DOM eleme
   $('.play-button').click(clickedPlayButton);
   $('.exercise-button').click(clickedExerciseButton);
   $('.sleep-button').click(clickedSleepButton);
+  // Load information from data.json when the button is clicked
+  $('#load-data').click(async function() {
+    const output = $('#data-output');
+
+    try {
+      const response = await fetch('data.json');
+      const data = await response.json();
+      output.text(data.message);
+    } catch (error) {
+      output.text('Sorry, the data could not be loaded.');
+    }
+});
 
 // The .hover() method accepts two functions.
 // The first runs when the mouse enters the pet image.
